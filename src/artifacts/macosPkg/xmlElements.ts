@@ -1,9 +1,6 @@
-import type { Element, Node } from "@xmldom/xmldom";
+import type { Element } from "@xmldom/xmldom";
 
-const ELEMENT_NODE = 1;
-
-export const isXmlElement = (node: Node | null): node is Element =>
-  node !== null && node.nodeType === ELEMENT_NODE;
+import { isXmlElement } from "../../domain/xmlDocument.js";
 
 /** Direct child elements with `tagName`, in document order. */
 export const childElements = (

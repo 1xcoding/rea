@@ -1,5 +1,7 @@
 import { decodeLimit, type ParseFailureError } from "./parseFailure.js";
 
+export { hasXarMagic } from "./binaryContainer.js";
+
 /** XAR magic `xar!` as a big-endian u32. */
 export const XAR_MAGIC = 0x78_61_72_21;
 export const XAR_MAGIC_TEXT = "xar!";
@@ -156,13 +158,6 @@ export interface XarHeader {
   readonly checksumAlgorithm: string;
   readonly heapOffset: number;
 }
-
-export const hasXarMagic = (prefix: Uint8Array): boolean =>
-  prefix.length >= 4 &&
-  prefix[0] === 0x78 &&
-  prefix[1] === 0x61 &&
-  prefix[2] === 0x72 &&
-  prefix[3] === 0x21;
 
 export const macosPkgLimitFailure = (
   message: string,
